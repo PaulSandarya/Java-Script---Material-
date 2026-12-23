@@ -30,11 +30,7 @@
 26. Fetch API
 27. Iterators and Generators
 28. Regular Expressions
-29. Useful Patterns
-30. Best Practices and Common Mistakes
-31. Mini Project: To-Do App
-32. Interview Questions
-33. Practice Exercises
+
 
 ---
 
