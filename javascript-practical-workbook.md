@@ -1,15 +1,5 @@
 # JavaScript Practical Workbook
 
-Hands-on tasks for the same 33 topics as the complete guide.
-
-## How to use
-
-1. Read the task and try it yourself first.
-2. Compare with the solution.
-3. Do the **Your turn** exercise.
-
-**Running the code:** save `js` examples as `practice.js` and run `node practice.js`, or paste them into the browser console one at a time (reload the page between practicals). Save `html` examples as `.html` files and open them in a browser. Practical 21 uses `.mjs` files with Node.js.
-
 ## Contents
 
 1. Introduction and Setup
@@ -41,10 +31,7 @@ Hands-on tasks for the same 33 topics as the complete guide.
 27. Iterators and Generators
 28. Regular Expressions
 29. Useful Patterns
-30. Best Practices and Common Mistakes
-31. Mini Project: Expense Tracker
-32. Interview Coding Questions
-33. Final Practice Challenge
+
 
 ---
 
@@ -671,117 +658,4 @@ console.log("Real calls:", calls);      // Real calls: 1
 
 ---
 
-## Practical 30: Best Practices and Common Mistakes
 
-**Task:** Refactor poor code into clean code.
-
-```js
-// Before
-var d = [5, 12, 20];
-var r = [];
-for (var i = 0; i < d.length; i++) {
-  if (d[i] > 10) r.push(d[i] * 2);
-}
-
-// After
-const scores = [5, 12, 20];
-const doubledHighScores = scores.filter(s => s > 10).map(s => s * 2);
-console.log(r, doubledHighScores); // [ 24, 40 ] [ 24, 40 ]
-```
-
-**Your turn:** Refactor one program you wrote earlier.
-
----
-
-## Practical 31: Mini Project: Expense Tracker
-
-**Task:** Join DOM, events, arrays and storage.
-
-```html
-<h2>Expenses: ₹<span id="total">0</span></h2>
-<form id="f">
-  <input name="title" placeholder="Title" required>
-  <input name="amount" type="number" min="1" placeholder="Amount" required>
-  <button>Add</button>
-</form>
-<ul id="list"></ul>
-<script>
-  let data = JSON.parse(localStorage.getItem("expenses") ?? "[]");
-  const form = document.querySelector("#f");
-  const list = document.querySelector("#list");
-
-  function render() {
-    list.replaceChildren(...data.map((item, i) => {
-      const li = document.createElement("li");
-      li.textContent = `${item.title}: ₹${item.amount} `;
-      const btn = document.createElement("button");
-      btn.textContent = "Delete";
-      btn.onclick = () => { data.splice(i, 1); save(); };
-      li.append(btn);
-      return li;
-    }));
-    document.querySelector("#total").textContent =
-      data.reduce((s, x) => s + x.amount, 0);
-  }
-  function save() {
-    localStorage.setItem("expenses", JSON.stringify(data));
-    render();
-  }
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    const { title, amount } = Object.fromEntries(new FormData(form));
-    data.push({ title, amount: Number(amount) });
-    form.reset();
-    save();
-  });
-  render();
-</script>
-```
-
-**Your turn:** Add categories and a filter.
-
----
-
-## Practical 32: Interview Coding Questions
-
-**Task:** Flatten a nested array without `flat()`, and find two numbers that add to a target.
-
-```js
-const flatten = arr =>
-  arr.reduce((out, x) => out.concat(Array.isArray(x) ? flatten(x) : x), []);
-console.log(flatten([1, [2, [3, [4]]]])); // [ 1, 2, 3, 4 ]
-
-function twoSum(nums, target) {
-  const seen = new Map();
-  for (let i = 0; i < nums.length; i++) {
-    const need = target - nums[i];
-    if (seen.has(need)) return [seen.get(need), i];
-    seen.set(nums[i], i);
-  }
-  return null;
-}
-console.log(twoSum([2, 7, 11, 15], 9)); // [ 0, 1 ]
-```
-
-**Your turn:** Check whether two words are anagrams.
-
----
-
-## Practical 33: Final Practice Challenge
-
-**Task:** Make a student result system using many topics together.
-
-```js
-const students = [
-  { name: "Anu", marks: [80, 90, 85] },
-  { name: "Bala", marks: [30, 45, 20] },
-];
-const report = students.map(({ name, marks }) => {
-  const avg = marks.reduce((a, b) => a + b, 0) / marks.length;
-  return { name, average: avg.toFixed(1), result: avg >= 40 ? "Pass" : "Fail" };
-});
-console.table(report);
-// Anu 85.0 Pass, Bala 31.7 Fail
-```
-
-**Your turn:** Add ranking, grades and a search by name.
